@@ -1,0 +1,9 @@
+{
+  "name": "legacy-package-nanoid-v3",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./index.js",
+  "dependencies": {
+    "nanoid": "3.3.11"
+  }
+}

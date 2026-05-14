@@ -1,0 +1,30 @@
+{
+  "name": "rspack-mf-treeshaking-shared-fallback-repro",
+  "version": "0.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "clean:dist": "rm -rf dist dist-host",
+    "build:nanoid": "pnpm clean:dist && rspack build --mode production && BUILD_TARGET=host rspack build --mode production",
+    "serve:nanoid": "concurrently -k -n remote,host \"serve --cors -l tcp://127.0.0.1:51873 dist\" \"serve -l tcp://127.0.0.1:51874 dist-host\"",
+    "serve": "pnpm serve:nanoid",
+    "serve:open:nanoid": "sh -c '(sleep 1 && open http://127.0.0.1:51874) & pnpm serve:nanoid'",
+    "repro:nanoid": "pnpm build:nanoid && pnpm serve:open:nanoid",
+    "verify": "pnpm verify:nanoid",
+    "verify:nanoid": "pnpm build:nanoid && node scripts/verify-nanoid-artifacts.js && node scripts/verify-nanoid-runtime.js"
+  },
+  "dependencies": {
+    "legacy-package-nanoid-v3": "file:packages/legacy-package-nanoid-v3",
+    "nanoid": "5.1.6",
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "devDependencies": {
+    "@module-federation/enhanced": "2.3.3",
+    "@rspack/cli": "2.0.1",
+    "@rspack/core": "2.0.1",
+    "concurrently": "9.2.1",
+    "playwright": "1.59.1",
+    "serve": "14.2.6"
+  }
+}
