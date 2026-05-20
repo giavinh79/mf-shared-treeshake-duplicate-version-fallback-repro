@@ -56,7 +56,6 @@ const hostMfConfig = {
   shareStrategy: 'loaded-first',
   shared: {
     nanoid: {
-      requiredVersion: '5.1.6',
       singleton: false,
     },
   },

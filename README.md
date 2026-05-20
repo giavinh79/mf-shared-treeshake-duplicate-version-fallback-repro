@@ -42,7 +42,7 @@ This builds the static assets, starts static servers for the remote and host, th
 http://127.0.0.1:51874
 ```
 
-Expected browser behavior:
+You may have to refresh after load to see the expected browser behavior:
 
 ```text
 Failed to get remoteEntry exports
@@ -70,11 +70,4 @@ The runtime asks for a `3.3.11` fallback, but only a `5.1.6` fallback exists.
 
 ## Expected Behavior
 
-1. Manifest shared metadata and fallback artifact generation resolve the same package version.
-2. Generated fallback bundles are loadable by the runtime.
-
-## Versions
-
-- `@module-federation/enhanced@2.4.0`
-- `@rspack/core@2.0.3`
-- `@rspack/cli@2.0.3`
+Generated fallback bundles are loadable by the runtime.

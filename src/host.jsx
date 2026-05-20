@@ -12,8 +12,7 @@ const RemoteActionPanel = () => {
         setOutput(JSON.stringify(remote.createRemoteAction(), null, 2));
       })
       .catch(error => {
-        const message = String(error?.stack || error);
-        setOutput(message);
+        setOutput(String(error?.stack || error));
         throw error;
       });
   }, []);
@@ -23,8 +22,7 @@ const RemoteActionPanel = () => {
 
 const App = () => (
   <main>
-    <h1>Rspack MF nanoid repro</h1>
-    <Suspense fallback={<p>Loading host nanoid...</p>}>
+    <Suspense fallback={<p>Loading HostNanoidCard...</p>}>
       <HostNanoidCard />
     </Suspense>
     <RemoteActionPanel />
