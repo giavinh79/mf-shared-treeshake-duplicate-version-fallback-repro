@@ -42,9 +42,24 @@ assert(
   'Expected at least one emitted nanoid fallback share-entry.js',
 );
 assert(
-  nanoidEntry.version !== emittedVersions[0],
+  nanoidEntry.version === '3.3.11',
+  `Expected manifest shared nanoid version to be 3.3.11, got ${nanoidEntry.version}`,
+);
+assert(
+  nanoidEntry.requiredVersion === '3.3.11',
+  `Expected manifest shared nanoid requiredVersion to be 3.3.11, got ${nanoidEntry.requiredVersion}`,
+);
+assert(
+  emittedVersions.includes('5.1.6'),
   [
-    'Expected nanoid manifest/fallback version desync.',
+    'Expected fallback artifact for nanoid@5.1.6.',
+    `Emitted fallback versions: ${emittedVersions.join(', ')}`,
+  ].join('\n'),
+);
+assert(
+  !emittedVersions.includes('3.3.11'),
+  [
+    'Expected no fallback artifact for manifest nanoid version 3.3.11.',
     `Manifest shared version: ${nanoidEntry.version}`,
     `Emitted fallback versions: ${emittedVersions.join(', ')}`,
   ].join('\n'),
